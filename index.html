@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi San Valentín?</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff4e8a,#ff9ecf);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    width:90%;
+    max-width:380px;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 2s ease-in-out;
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    color:#ff4e8a;
+}
+
+p{
+    color:#555;
+    font-size:16px;
+    line-height:1.6;
+}
+
+.buttons{
+    margin-top:20px;
+    position:relative;
+    height:70px;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    position:absolute;
+}
+
+#si{
+    background:#ff4e8a;
+    color:white;
+    left:15%;
+}
+
+#si:hover{
+    transform:scale(1.1);
+}
+
+#no{
+    background:#999;
+    color:white;
+    left:55%;
+}
+
+#respuesta{
+    margin-top:20px;
+    font-weight:bold;
+    color:#ff4e8a;
+    display:none;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation: float 6s linear infinite;
+    opacity:0.8;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Mi Amor ❤️</h1>
+    <p>
+        Desde que llegaste a mi vida todo cambió…  
+        Mis días tienen más luz y mi corazón tiene nombre.  
+        Hoy quiero preguntarte algo muy especial…
+    </p>
+
+    <div class="buttons">
+        <button id="si" onclick="aceptar()">Sí 💖</button>
+        <button id="no" onmouseover="moverBoton()">No 😢</button>
+    </div>
+
+    <div id="respuesta">
+        Sabía que dirías que sí 😍✨  
+        Feliz San Valentín 💘
+    </div>
+</div>
+
+<script>
+function aceptar(){
+    document.getElementById("respuesta").style.display="block";
+}
+
+function moverBoton(){
+    const boton = document.getElementById("no");
+    const x = Math.random() * 200;
+    const y = Math.random() * 40;
+    boton.style.left = x + "px";
+    boton.style.top = y + "px";
+}
+
+function crearCorazon(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=Math.random()*20+15+"px";
+    heart.style.animationDuration=Math.random()*3+3+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(crearCorazon,500);
+</script>
+
+</body>
+</html>
